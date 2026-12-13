@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nahiyan Islam Joy | TheJSurfer</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a2338;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 3.5rem 2rem;
+      background: radial-gradient(circle at top, #172554 0%, var(--surface) 70%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .profile-link {
+      display: block;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1.25rem auto;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .profile-link:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #0b0f19;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+      border-left: 4px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    .about-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+      color: var(--text-muted);
+    }
+
+    .about-card strong {
+      color: var(--text-main);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      background-color: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .traits-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .trait-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .trait-item h4 {
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      font-size: 1.05rem;
+    }
+
+    .trait-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="https://postimg.cc/QBCxwsh7" target="_blank" rel="noopener noreferrer" class="profile-link">
+        <img src="https://i.postimg.cc/QBCxwsh7/Messenger-creation-9620F874-A54A-46A1-9F46-A395003950FF.jpg" alt="Nahiyan Islam Joy" class="profile-img" />
+      </a>
+      <span class="badge">@TheJSurfer</span>
+      <h1>Nahiyan Islam Joy</h1>
+      <p class="subtitle">
+        Builder of clean, lightweight, and practical software utilities—proving that great tools don't need bloated frameworks to solve real problems.
+      </p>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="cta-btn">
+        Explore GitHub Profile
+      </a>
+    </header>
+
+    <section>
+      <h2 class="section-title">The Philosophy Behind TheJSurfer</h2>
+      <div class="about-card">
+        <p>
+          In an era of heavy, over-engineered applications, <strong>Nahiyan Islam Joy</strong> (known online as <strong>TheJSurfer</strong>) stands out for embracing simplicity, speed, and self-reliance. Whether crafting zero-dependency web tools or writing native system scripts, his work focuses on getting straight to the point—delivering reliable utilities that run anywhere without third-party clutter.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Featured Creations</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">HTML / Web</span>
+          <h3>SimpleCalc</h3>
+          <p>
+            A sleek, single-file digital calculator engineered for instant loading and frictionless everyday math without external dependencies.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">PowerShell / Security</span>
+          <h3>file-shredder</h3>
+          <p>
+            A dedicated PowerShell utility built to permanently and securely wipe sensitive files beyond standard recovery.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <span class="project-tag">System Utility</span>
+          <h3>file-finder</h3>
+          <p>
+            A fast, native file-path locator designed to track down files efficiently without relying on heavy third-party indexing software.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">What Makes His Work Stand Out</h2>
+      <div class="traits-list">
+        <div class="trait-item">
+          <h4>Zero-Bloat Mindset</h4>
+          <p>Focuses on single-file and native solutions that respect system resources and user time.</p>
+        </div>
+        <div class="trait-item">
+          <h4>Practical Problem Solving</h4>
+          <p>Builds tools aimed at real-world utility—from quick calculations to file security and system navigation.</p>
+        </div>
+        <div class="trait-item">
+          <h4>Versatile Craft</h4>
+          <p>Comfortable moving between front-end web interfaces and low-level system scripting.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Crafted in tribute to <strong>Nahiyan Islam Joy</strong> (@TheJSurfer)</p>
+    </footer>
+  </div>
+</body>
+</html>
